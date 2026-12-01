@@ -1,6 +1,6 @@
 # DeepTrace Demo Script (7–8 minutes)
 
-Record the actual browser and terminal. Keep the deterministic demo configuration visible and do not describe simulated evidence as live web research.
+Record the actual browser and terminal with spoken narration. The instructor specifically encouraged talking and warned that unexplained omissions can lower the score. Keep the deterministic demo configuration visible and do not describe simulated evidence as live web research.
 
 ## 0:00–0:40 — Problem and originality
 
@@ -25,7 +25,8 @@ Record the actual browser and terminal. Keep the deterministic demo configuratio
 ## 4:15–5:15 — Guardrail evidence
 
 - Show the rejected/quarantined source and its safety metadata.
-- Briefly show the three recorded adversarial cases in `eval/adversarial_results_local.json`.
+- Replay at least one attack against the running application, show its fail-closed response, and then show all three preserved real HTTP traces in `eval/adversarial_results_live_http.json`.
+- Explain that the three attacks were submitted over TCP/HTTP to the running local FastAPI system; the older deterministic retrieval-injection artifact is supplemental.
 - State that prompt filtering is layered with typed state, fixed graph edges, bounded resources, and citation closure.
 
 ## 5:15–6:15 — Cross-session memory
@@ -48,6 +49,7 @@ Record the actual browser and terminal. Keep the deterministic demo configuratio
 ## Recording checklist
 
 - Keep the recording between 5 and 10 minutes.
+- Narrate what the system is doing and why each observed transition is evidence for the claimed capability.
 - Demonstrate behavior; do not substitute slides for the application.
 - Trigger all four claimed features and at least one guardrail.
 - Avoid showing `.env`, ADC files, tokens, API keys, or personal browser/account data.

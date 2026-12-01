@@ -1,6 +1,6 @@
 # Local Deployment
 
-DeepTrace's submission deployment is a local FastAPI service. This topology is intentional: the capstone permits a justified alternative deployment, and the graders assess the recorded system behavior rather than a public URL. It demonstrates the complete agent graph without provisioning recurring cloud infrastructure.
+DeepTrace's submission deployment is a local FastAPI service. This topology is intentional: the capstone permits a justified alternative deployment, and the instructor's later Piazza clarification explicitly states that local deployment is acceptable and that a URL is required only when the project is cloud hosted. The recorded demonstration is therefore the primary execution evidence. This topology demonstrates the complete agent graph without provisioning recurring cloud infrastructure.
 
 ## Components
 

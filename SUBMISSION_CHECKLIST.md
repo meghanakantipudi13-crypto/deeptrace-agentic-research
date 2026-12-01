@@ -13,11 +13,11 @@
 
 ## Final verification
 
-- [x] Run `python -m pytest -q` (69 passed on 2026-11-19)
+- [x] Run `python -m pytest -q` (71 passed on 2026-11-30 America/Los_Angeles)
 - [x] Run `python -m pip check`
 - [x] Run compilation and `git diff --check`
 - [x] Confirm `.env` is ignored/untracked and scan tracked/changed files for secrets
 - [x] Confirm the presentation opens and every slide is readable (13/13 rendered at 1600×900)
-- [ ] Confirm the MP4 is 5–10 minutes and demonstrates four advanced features plus a guardrail
+- [ ] Confirm the MP4 is 5–10 minutes, includes spoken narration, demonstrates four advanced features, and replays at least one real guardrail attack against the running application
 - [ ] Replace any team-member placeholders, if applicable
 - [ ] Submit the repository link, presentation, evaluation report, video, and each member's process log in Brightspace

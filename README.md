@@ -40,7 +40,7 @@ All four are verified in the deterministic local deployment. The memory claim is
 | Advanced feature | Human-in-the-loop approval | `app/research_workflow.py` L190–315, L645–815; `tests/test_hitl_workflow.py` L76–210 | `interrupt`, `Command(resume=...)`, `start`, `resume` | Real pause occurs before query generation; modify/cancel/duplicate/invalid paths are tested. |
 | Advanced feature | Agentic RAG and source verification | `app/research_workflow.py` L317–625; `tests/test_demo_provider.py` L11–53 | `_generate_queries`, `_retrieve_sources`, `_verify_evidence`, `_synthesize` | Iterative retrieval, verification, quarantine, and citation closure run after approval. |
 | Guardrail | Trust-boundary enforcement | `app/safety.py` L103–237; `tests/test_safety.py` L30–153 | `inspect_user_text`, `inspect_retrieved_content`, `enforce_user_text`, `SlidingWindowRateLimiter` | Blocks control-bypass input, validates plan edits, quarantines retrieved instructions, and bounds requests. |
-| Evaluation | Three real prompt-injection attacks | `adversarial_tests/attacks.json`; `adversarial_tests/run_local.py` L94–265; `eval/adversarial_results_local.json` | `_run_direct`, `_run_retrieval`, `run_attacks` | Exact injection points, workflow traces, results, and mitigations are preserved. |
+| Evaluation | Three real prompt-injection attacks | `adversarial_tests/live_http_attacks.json`; `adversarial_tests/run_live_http.py`; `eval/adversarial_results_live_http.json`; `tests/test_live_http_adversarial.py` | `run_live_http_attacks`, `_direct_attack`, `_modified_plan_attack` | Exact payloads are submitted to the running FastAPI application over TCP/HTTP; response traces, results, and mitigations are preserved. |
 | Evaluation | Quantitative custom harness | `eval/run_evaluation.py` L122–730; `eval/datasets/deeptrace_eval_v1.json`; `eval/results/deeptrace_eval_v1_local.json` | `load_dataset`, `calculate_metrics`, `evaluate` | 27 deterministic cases across six categories with schema-validated raw results. |
 | Deployment | Reproducible local service and persistence | `scripts/run_demo.ps1`; `app/checkpointing.py` L17–57; `docs/LOCAL_DEPLOYMENT.md` | `open_checkpointer`, FastAPI application | Local alternative topology; no public endpoint or recurring cloud resource is required. |
 
@@ -71,7 +71,7 @@ The Phase 6 pipeline is `normalize → inspect input → typed plan → real HIT
 
 Resource controls cap questions at 500 characters, plans at eight items, initial/follow-up queries at 3/2, results per query at 3, retained sources at 12, source content at 1,500 characters, retrieval passes at 2, and memory records at 1 MB. Tavily requests have a bounded configurable timeout. A per-process/IP sliding window defaults to 30 POSTs/minute; shared proxy-level rate limiting remains deployment work.
 
-See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) and [eval/adversarial_results_local.json](eval/adversarial_results_local.json). Local attacks PI-001/002/003 exercise the actual operating workflow and preserve exact traces and mitigations.
+See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) and [eval/adversarial_results_live_http.json](eval/adversarial_results_live_http.json). PI-LIVE-001/002/003 submit exact attack payloads to the running local application over real TCP/HTTP. All three receive fail-closed HTTP 400 responses, make zero search calls, and preserve their traces and mitigations. The older deterministic retrieval-injection artifact remains supplemental regression evidence rather than the primary three-attack submission claim.
 
 ## Evaluation
 
@@ -135,11 +135,11 @@ The default planner and search provider are simulated and perform no external ca
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-The suite includes 69 tests. It preserves all prior workflow/evaluation coverage and adds submission-demo regressions that prove visible correction/quarantine and refuse the demo provider in production. Reproduce the local adversarial artifact with `python -m adversarial_tests.run_local`.
+The suite includes 71 tests. It preserves all prior workflow/evaluation coverage and adds submission-demo regressions plus real TCP/HTTP adversarial checks. Reproduce the primary three-attack artifact with `python -m adversarial_tests.run_live_http`; use `python -m adversarial_tests.run_local` for the supplemental deterministic retrieval-injection regression artifact.
 
 ## Deployment
 
-The submission deployment is the local FastAPI topology in [docs/LOCAL_DEPLOYMENT.md](docs/LOCAL_DEPLOYMENT.md). It is reproducible and persists across local restarts. The capstone is graded through the recorded system behavior, so no public endpoint is required. Cloud Run, PostgreSQL, GCS, and live Tavily remain optional future production work and are not represented as verified deployment evidence.
+The submission deployment is the local FastAPI topology in [docs/LOCAL_DEPLOYMENT.md](docs/LOCAL_DEPLOYMENT.md). It is reproducible and persists across local restarts. The instructor's later Piazza clarification explicitly permits local deployment and requires a URL only for cloud-hosted submissions, so no public endpoint is claimed. Cloud Run, PostgreSQL, GCS, and live Tavily remain optional future production work and are not represented as verified deployment evidence.
 
 ## Limitations
 
@@ -170,11 +170,14 @@ The submission deployment is the local FastAPI topology in [docs/LOCAL_DEPLOYMEN
 │   └── THREAT_MODEL.md
 ├── adversarial_tests/
 │   ├── attacks.json
+│   ├── live_http_attacks.json
+│   ├── run_live_http.py
 │   └── run_local.py
 ├── eval/
 │   ├── datasets/deeptrace_eval_v1.json
 │   ├── results/deeptrace_eval_v1_local.json
 │   ├── results/deeptrace_eval_v1_local.md
+│   ├── adversarial_results_live_http.json
 │   ├── adversarial_results_local.json
 │   ├── models.py
 │   └── run_evaluation.py

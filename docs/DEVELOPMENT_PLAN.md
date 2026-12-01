@@ -76,7 +76,7 @@ The explicitly approved Phase 2 scope moved retrieval/verification ahead of the 
 - **Objective:** Resolve the Cloud Run Instance/Hermes topology and replace simulated production fallbacks with explicit provider configuration.
 - **Components:** Structured Vertex/Gemini planner, token/model/latency metadata, fail-closed production validation, LIVE-mode UI, official topology/IAM/cost documentation.
 - **Boundary:** One controlled Vertex planning call is verified. Tavily/GCS/PostgreSQL/Cloud Run remain implemented or planned but unverified; deterministic artifacts remain separate.
-- **Local evidence:** Python 3.11, dependency checks, production imports, compilation, and the full 69-test deterministic/mock suite.
+- **Local evidence:** Python 3.11, dependency checks, production imports, compilation, and the full 71-test deterministic/mock/live-local-HTTP suite.
 - **Submission decision:** use the justified local FastAPI deployment rather than provision recurring cloud infrastructure solely for grading.
 
 ## Optional future phase — public cloud deployment and monitoring
