@@ -1,6 +1,6 @@
 # Rubric Compliance Tracker
 
-Last reviewed: 2026-11-19
+Last reviewed: 2026-12-03
 
 Status vocabulary is restricted to: **NOT STARTED**, **IN PROGRESS**, **IMPLEMENTED — UNVERIFIED**, **VERIFIED**, and **BLOCKED**. `VERIFIED` requires objective evidence, not merely code or documentation.
 
@@ -46,10 +46,10 @@ Status vocabulary is restricted to: **NOT STARTED**, **IN PROGRESS**, **IMPLEMEN
 | Foundational input validation | Normalize, reject blank, enforce 500-character limit | VERIFIED | Automated valid/empty/over-length/normalization tests |
 | Health endpoint | `GET /health` | VERIFIED | Automated Phase 8 response test passes; prior local smoke coverage retained |
 | README | Setup, run, deployment, and short Capability-to-Code Map | VERIFIED | Current README contains all four items and direct file/line evidence |
-| Demo | 5–10 minute narrated MP4 showing end-to-end run and guardrail | IN PROGRESS | Deterministic demo provider and `docs/DEMO_SCRIPT.md` are ready; user must narrate, replay at least one live local attack, and record/upload the MP4 |
+| Demo | 5–10 minute narrated MP4 showing end-to-end run and guardrail | VERIFIED | `DeepTrace_Capstone_Demo.mp4` is 9:39, H.264/AAC MP4; it visibly runs plan modification, HITL resume, two-pass correction, retrieved-content quarantine, cited output, three live HTTP attacks, restart-persistent history, evaluation metrics, and the Vertex evidence artifact. Full decode passed and audio/video streams match the reviewed source recording. |
 | Presentation | 10+ slides covering required topics | VERIFIED | `deliverables/DeepTrace_Capstone_Presentation.pptx` contains 13 editable 16:9 slides covering architecture/design, capabilities/limitations, safety, quantitative evaluation, and future work; all slides were rendered and visually inspected at 1600×900 |
 | Evaluation report | Quantitative Markdown report | VERIFIED | 27-case results, dates, metrics, three attacks, failures/mitigations, limitations, and cost estimates are documented |
-| PROCESS_LOG | Final 200–300 words per member | VERIFIED | 266-word individual narrative covers tools, development, attribution, verification, and learning |
+| PROCESS_LOG | Final 200–300 words per member | VERIFIED | 260-word individual narrative covers tools, development, attribution, verification, and learning |
 
 ## Mandatory categories
 
