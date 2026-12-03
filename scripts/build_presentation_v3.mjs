@@ -167,11 +167,6 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     bold: true,
     color: C.ink,
   });
-  text(slide, "December 2026", 76, 574, 360, 24, {
-    size: "13pt",
-    color: C.muted,
-  });
-
   rect(slide, 782, 82, 424, 540, C.white, { rounded: true, line: C.line, lineWidth: 1 });
   text(slide, "RESEARCH GRAPH", 818, 112, 352, 22, { size: "10pt", bold: true, color: C.teal });
   const stages = [
@@ -688,19 +683,19 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
   rect(slide, 680, 204, 528, 364, C.white, { rounded: true, line: C.line, lineWidth: 1 });
   text(slide, "Scoring contract", 714, 234, 456, 34, { size: "20pt", bold: true });
   const checks = [
-    "Terminal status and stop reason",
-    "Retrieval iterations and revised query",
-    "Supported plan items and citation IDs",
-    "Approval decision and safety outcome",
-    "Per-case latency and provider calls",
+    "Terminal state and stop reason",
+    "Retrieval passes and revised query",
+    "Plan coverage and citation integrity",
+    "Approval and safety outcome",
+    "Latency and provider calls",
   ];
   checks.forEach((item, index) => {
     numberedCircle(slide, index + 1, 716, 302 + index * 50, C.teal, 28);
-    text(slide, item, 760, 298 + index * 50, 400, 30, { size: "15pt", color: C.muted });
+    text(slide, item, 760, 298 + index * 50, 400, 30, { size: "14pt", color: C.muted });
   });
   rect(slide, 72, 606, 1136, 42, C.blueSoft, { rounded: true });
-  text(slide, "Artifacts: versioned JSON dataset, per-case actuals, aggregate metrics, preserved failures, and generated Markdown report", 96, 617, 1088, 22, {
-    size: "12pt", color: C.blue, align: "center",
+  text(slide, "Artifacts: versioned dataset, case results, aggregate metrics, failures, and Markdown report", 96, 606, 1088, 42, {
+    size: "11.5pt", color: C.blue, align: "center", valign: "middle",
   });
   slide.speakerNotes.text = "Explain the six categories and the exact public state that each case checks. The same ResearchWorkflow runs for evaluation, with controlled providers replacing external variability. The runner preserves per-case actuals and failures before calculating aggregate metrics.";
 }
