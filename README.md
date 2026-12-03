@@ -65,6 +65,14 @@ All four are verified in the deterministic local deployment. The memory claim is
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component boundaries and state transitions.
 
+## Why Vertex AI
+
+DeepTrace uses Vertex AI Gemini 3.5 Flash-Lite as its optional production planning provider. The provider is implemented behind the `PlanModel` interface, so model access remains separate from LangGraph orchestration and can be replaced without changing the research workflow.
+
+Vertex AI was selected because it supports Application Default Credentials, project- and location-scoped requests, schema-constrained structured output, token-usage metadata, and integration with the existing Google Cloud environment. DeepTrace validates the returned planning response against its typed plan schema before the plan can enter workflow state.
+
+The core submission does not depend on live model availability. Automated tests, the local demonstration, and the 27-case evaluation use deterministic providers for reproducibility and zero external-model cost. A single controlled Vertex AI request through `VertexAIPlanModel` verified authentication, structured-output validation, token accounting, and provider latency. Live Vertex usage is limited to planning; retrieval, evidence verification, approval enforcement, graph routing, citation validation, and persistence remain controlled by application code.
+
 ## Safety and guardrails
 
 The Phase 6 pipeline is `normalize → inspect input → typed plan → real HITL → bounded retrieval → inspect/quarantine evidence → verify → critic → citation closure → typed output → validated memory`. High-confidence multi-signal control-bypass requests are rejected; defensively framed safety research is allowed with annotation. Modified plans pass the same protected-control inspection before resume. Retrieved instructions are marked, rejected by verification, excluded from synthesis/citations, and unable to alter fixed graph edges, trusted counters, approval state, or permissions.
