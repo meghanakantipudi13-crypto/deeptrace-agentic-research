@@ -87,9 +87,9 @@ The methodology and actual Phase 7 results are in [EVALUATION_REPORT.md](EVALUAT
 
 Each phase ends with tests and retained evidence. See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) and [docs/RISK_REGISTER.md](docs/RISK_REGISTER.md).
 
-Submission materials include the quantitative [evaluation report](EVALUATION_REPORT.md), the individual [process log](PROCESS_LOG.md), the [demo script](docs/DEMO_SCRIPT.md), the editable [13-slide technical presentation](deliverables/DeepTrace_Capstone_Presentation.pptx), its reproducible [authoring script](scripts/build_presentation_v3.mjs), and the [submission checklist](SUBMISSION_CHECKLIST.md). The final 9:39 MP4 has been recorded and validated separately because generated media is intentionally excluded from Git; only the final Brightspace upload remains user-operated.
+Submission materials include the quantitative [evaluation report](EVALUATION_REPORT.md), the individual [process log](PROCESS_LOG.md), the [demo script](docs/DEMO_SCRIPT.md), the editable [13-slide technical presentation](deliverables/DeepTrace_Capstone_Presentation.pptx), its [PDF submission copy](deliverables/DeepTrace_Capstone_Presentation.pdf), its reproducible [authoring script](scripts/build_presentation_v3.mjs), and the [submission checklist](SUBMISSION_CHECKLIST.md). The final 9:39 MP4 has been recorded and validated separately because generated media is intentionally excluded from Git; only the final Brightspace upload remains user-operated.
 
-Final shared submission files are the GitHub repository URL, `DeepTrace_Capstone_Demo.mp4`, `deliverables/DeepTrace_Capstone_Presentation.pptx`, and `EVALUATION_REPORT.md`. The individual submission file is `PROCESS_LOG.md`.
+Final shared submission files are the GitHub repository URL, `DeepTrace_Capstone_Demo.mp4`, `deliverables/DeepTrace_Capstone_Presentation.pdf`, and `EVALUATION_REPORT.md`. Keep `deliverables/DeepTrace_Capstone_Presentation.pptx` as the editable source copy. The individual submission file is `PROCESS_LOG.md`.
 
 ## Local setup
 
