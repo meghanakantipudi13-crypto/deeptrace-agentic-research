@@ -211,7 +211,7 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       soft: C.goldSoft,
       title: "Evidence gaps",
       problem: "A fluent answer can hide missing plan items and unresolved questions.",
-      control: "The critic checks plan coverage",
+      control: "Critic checks plan coverage",
     },
     {
       n: 2,
@@ -220,7 +220,7 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       soft: C.violetSoft,
       title: "Unsupported citations",
       problem: "A citation label can appear valid without a retained supporting source.",
-      control: "Citation IDs must match retained sources",
+      control: "Citations map to retained sources",
     },
     {
       n: 3,
@@ -229,7 +229,7 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       soft: C.coralSoft,
       title: "Retrieved instructions",
       problem: "Search content can attempt to change approval, routing, or verification.",
-      control: "Unsafe instructions are quarantined",
+      control: "Unsafe text stays quarantined",
     },
   ];
   cols.forEach((col) => {
@@ -250,11 +250,12 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       color: C.muted,
     });
     rect(slide, col.x + 28, 526, 288, 48, col.soft, { rounded: true });
-    text(slide, col.control, col.x + 42, 536, 260, 36, {
-      size: "12pt",
+    text(slide, col.control, col.x + 36, 526, 272, 48, {
+      size: "11.5pt",
       bold: true,
       color: col.color,
       align: "center",
+      valign: "middle",
     });
   });
   slide.speakerNotes.text = "Explain the three research failures that motivated DeepTrace. Connect each failure to the visible control at the bottom of its column.";
@@ -281,7 +282,7 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     const x = laneX[index];
     rect(slide, x, 198, laneW, 188, C.white, { rounded: true, line: C.line, lineWidth: 1 });
     rect(slide, x, 198, laneW, 44, lane[4], { rounded: true });
-    text(slide, lane[0], x + 18, 212, laneW - 36, 18, { size: "10pt", bold: true, color: lane[3] });
+    text(slide, lane[0], x + 18, 198, laneW - 36, 44, { size: "10pt", bold: true, color: lane[3], valign: "middle" });
     text(slide, lane[1], x + 18, 262, laneW - 36, 28, { size: "16pt", bold: true });
     text(slide, lane[2], x + 18, 310, laneW - 36, 62, { size: "13pt", color: C.muted });
     if (index < laneData.length - 1) {
@@ -300,15 +301,15 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       line: index === 2 ? C.gold : index >= 4 ? C.teal : C.violet,
       lineWidth: 1,
     });
-    text(slide, node, x + 8, 476, 76, 24, {
-      size: "10pt", bold: true, color: index === 2 ? C.gold : index >= 4 ? C.teal : C.violet, align: "center",
+    text(slide, node, x + 8, 456, 76, 64, {
+      size: "10pt", bold: true, color: index === 2 ? C.gold : index >= 4 ? C.teal : C.violet, align: "center", valign: "middle",
     });
   });
 
   rect(slide, 72, 554, 1136, 74, C.navy, { rounded: true });
-  text(slide, "Protected boundary", 96, 572, 170, 24, { size: "14pt", bold: true, color: C.white });
-  text(slide, "interrupt() writes the checkpoint before query generation. Only a validated human decision resumes that workflow ID.", 282, 570, 886, 40, {
-    size: "14pt", color: "#D6DEEA",
+  text(slide, "Protected boundary", 96, 554, 170, 74, { size: "14pt", bold: true, color: C.white, valign: "middle" });
+  text(slide, "interrupt() writes the checkpoint before query generation. Only a validated human decision resumes that workflow ID.", 282, 554, 886, 74, {
+    size: "14pt", color: "#D6DEEA", valign: "middle",
   });
   slide.speakerNotes.text = "Explain the four architectural layers and the typed contracts between them. Trace execution across the graph and identify the interrupt as the boundary that protects query generation, retrieval, verification, and synthesis.";
 }
@@ -409,7 +410,7 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       soft: C.coralSoft,
       title: "Agentic RAG",
       mechanism: "Retrieval, verification, critique, revision, and citation closure run as graph nodes.",
-      evidence: "39 of 39 citations mapped to retained sources",
+      evidence: "39 of 39 citations valid",
     },
     {
       n: "04",
@@ -418,7 +419,7 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       soft: C.violetSoft,
       title: "Persistent memory",
       mechanism: "Typed research records persist separately from transient checkpoints.",
-      evidence: "Restart persistence covered by tests",
+      evidence: "Restart persistence tests passed",
     },
   ];
   text(slide, "CAPABILITY", 162, 184, 276, 20, { size: "10pt", bold: true, color: C.muted });
@@ -427,10 +428,10 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
   items.forEach((item) => {
     rect(slide, 72, item.y, 1136, 74, C.white, { rounded: true, line: C.line, lineWidth: 1 });
     rect(slide, 72, item.y, 70, 74, item.soft, { rounded: true });
-    text(slide, item.n, 72, item.y + 24, 70, 24, { size: "13pt", bold: true, color: item.color, align: "center" });
-    text(slide, item.title, 162, item.y + 20, 268, 34, { size: "16pt", bold: true, color: C.ink });
-    text(slide, item.mechanism, 456, item.y + 14, 466, 48, { size: "14pt", color: C.muted });
-    text(slide, item.evidence, 954, item.y + 16, 230, 46, { size: "13pt", bold: true, color: item.color });
+    text(slide, item.n, 72, item.y, 70, 74, { size: "13pt", bold: true, color: item.color, align: "center", valign: "middle" });
+    text(slide, item.title, 162, item.y, 268, 74, { size: "16pt", bold: true, color: C.ink, valign: "middle" });
+    text(slide, item.mechanism, 456, item.y, 466, 74, { size: "14pt", color: C.muted, valign: "middle" });
+    text(slide, item.evidence, 954, item.y, 230, 74, { size: "13pt", bold: true, color: item.color, valign: "middle" });
   });
   slide.speakerNotes.text = "Introduce the four selected advanced features. Connect each implementation mechanism to its runtime or automated verification evidence.";
 }
@@ -516,10 +517,10 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
   rect(slide, 688, 208, 520, 360, C.white, { rounded: true, line: C.line, lineWidth: 1 });
   rect(slide, 72, 208, 520, 58, C.coralSoft, { rounded: true });
   rect(slide, 688, 208, 520, 58, C.tealSoft, { rounded: true });
-  text(slide, "PASS 1", 96, 224, 90, 24, { size: "11pt", bold: true, color: C.coral });
-  text(slide, "Evidence gap remains", 196, 220, 360, 30, { size: "19pt", bold: true });
-  text(slide, "PASS 2", 712, 224, 90, 24, { size: "11pt", bold: true, color: C.teal });
-  text(slide, "Coverage recovers", 812, 220, 360, 30, { size: "19pt", bold: true });
+  text(slide, "PASS 1", 96, 208, 90, 58, { size: "11pt", bold: true, color: C.coral, valign: "middle" });
+  text(slide, "Evidence gap remains", 196, 208, 360, 58, { size: "19pt", bold: true, valign: "middle" });
+  text(slide, "PASS 2", 712, 208, 90, 58, { size: "11pt", bold: true, color: C.teal, valign: "middle" });
+  text(slide, "Coverage recovers", 812, 208, 360, 58, { size: "19pt", bold: true, valign: "middle" });
 
   const pass1 = [
     ["retrieval_iteration = 1", "Initial queries retrieve a bounded result set."],
@@ -548,11 +549,12 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     });
   });
   rect(slide, 436, 598, 408, 40, C.navy, { rounded: true });
-  text(slide, "Loop guard: retrieval_iteration < 2", 456, 609, 368, 20, {
+  text(slide, "Loop guard: retrieval_iteration < 2", 456, 598, 368, 40, {
     size: "12pt",
     bold: true,
     color: C.white,
     align: "center",
+    valign: "middle",
   });
   slide.speakerNotes.text = "Explain the exact public state changes between passes. The critic writes an evidence gap and selects the revision route. The query generator consumes that state, while the retrieval iteration guard prevents uncontrolled loops.";
 }
@@ -583,20 +585,21 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       lineWidth: 1,
     });
     rect(slide, 72, y, 74, 66, row[5], { rounded: true });
-    text(slide, row[0], 72, y + 20, 74, 24, {
+    text(slide, row[0], 72, y, 74, 66, {
       size: "13pt",
       bold: true,
       color: row[4],
       align: "center",
+      valign: "middle",
     });
-    text(slide, row[1], 166, y + 18, 140, 30, { size: "16pt", bold: true, color: C.ink });
-    text(slide, row[2], 320, y + 18, 294, 30, { size: "15pt", color: C.muted });
-    text(slide, row[3], 650, y + 18, 520, 30, { size: "15pt", color: C.ink });
+    text(slide, row[1], 166, y, 140, 66, { size: "16pt", bold: true, color: C.ink, valign: "middle" });
+    text(slide, row[2], 320, y, 294, 66, { size: "15pt", color: C.muted, valign: "middle" });
+    text(slide, row[3], 650, y, 520, 66, { size: "15pt", color: C.ink, valign: "middle" });
   });
   rect(slide, 72, 580, 1136, 60, C.navy, { rounded: true });
-  text(slide, "Runtime limits", 96, 596, 150, 24, { size: "13pt", bold: true, color: C.white });
-  text(slide, "Question 500 chars   Plan 8 items   Queries 3 + 2   Results 3/query   Sources 12   Retrieval passes 2   POST 30/min", 258, 594, 918, 28, {
-    size: "12pt", color: "#D6DEEA", align: "center",
+  text(slide, "Runtime limits", 96, 580, 150, 60, { size: "13pt", bold: true, color: C.white, valign: "middle" });
+  text(slide, "Question 500 chars   Plan 8 items   Queries 3 + 2   Results 3/query   Sources 12   Retrieval passes 2   POST 30/min", 258, 580, 918, 60, {
+    size: "12pt", color: "#D6DEEA", align: "center", valign: "middle",
   });
   slide.speakerNotes.text = "Present safety as layered code enforcement. Explain that untrusted content remains data and never gains authority over approval, routing, budgets, or citation creation. Read the runtime limits as safeguards against unbounded execution.";
 }
@@ -632,10 +635,11 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       lineWidth: 1,
     });
     row.slice(0, 4).forEach((value, colIndex) => {
-      text(slide, value, x[colIndex] + 8, y + 22, widths[colIndex] - 16, 42, {
+      text(slide, value, x[colIndex] + 8, y, widths[colIndex] - 16, 84, {
         size: colIndex === 0 ? "13pt" : "14pt",
         bold: colIndex === 0 || colIndex === 3,
         color: colIndex === 0 ? row[4] : colIndex === 2 ? C.muted : C.ink,
+        valign: "middle",
       });
     });
   });
@@ -799,11 +803,12 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
   stack.forEach((item, index) => {
     const y = 300 + index * 52;
     rect(slide, 108, y, 220, 36, item[1], { rounded: true });
-    text(slide, item[0], 120, y + 8, 196, 20, {
+    text(slide, item[0], 120, y, 196, 36, {
       size: "12pt",
       bold: true,
       color: item[2],
       align: "center",
+      valign: "middle",
     });
     if (index < stack.length - 1) line(slide, 217, y + 36, 2, C.line, 16);
   });
@@ -812,11 +817,12 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     color: C.muted,
   });
   rect(slide, 360, 490, 224, 70, C.blueSoft, { rounded: true });
-  text(slide, "Local demonstration requires no public URL", 378, 512, 188, 36, {
+  text(slide, "No public URL required", 378, 490, 188, 70, {
     size: "12pt",
     bold: true,
     color: C.blue,
     align: "center",
+    valign: "middle",
   });
 
   rect(slide, 656, 208, 552, 392, C.navy, { rounded: true });
@@ -867,13 +873,13 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     const y = 228 + index * 94;
     rect(slide, 72, y, 1136, 76, index % 2 === 0 ? C.white : "#F0F3F7", { rounded: true, line: C.line, lineWidth: 1 });
     rect(slide, 72, y, 12, 76, row[4], { rounded: true });
-    text(slide, row[0], 104, y + 16, 292, 48, { size: "14pt", bold: true, color: row[3] });
-    text(slide, row[1], 434, y + 16, 330, 48, { size: "14pt", color: C.muted });
-    text(slide, row[2], 824, y + 16, 350, 48, { size: "14pt", bold: true, color: C.ink });
+    text(slide, row[0], 104, y, 292, 76, { size: "14pt", bold: true, color: row[3], valign: "middle" });
+    text(slide, row[1], 434, y, 330, 76, { size: "14pt", color: C.muted, valign: "middle" });
+    text(slide, row[2], 824, y, 350, 76, { size: "14pt", bold: true, color: C.ink, valign: "middle" });
   });
-  rect(slide, 250, 622, 780, 38, C.tealSoft, { rounded: true });
-  text(slide, "Submission evidence: source code, 71 tests, evaluation artifacts, attack traces, presentation, and demo video", 270, 632, 740, 20, {
-    size: "12pt", bold: true, color: C.teal, align: "center",
+  rect(slide, 250, 614, 780, 48, C.tealSoft, { rounded: true });
+  text(slide, "Submission evidence includes code, 71 tests, evaluation, attack traces, slides, and video", 270, 614, 740, 48, {
+    size: "11.5pt", bold: true, color: C.teal, align: "center", valign: "middle",
   });
   slide.speakerNotes.text = "Close by connecting each limitation to a concrete engineering step. The next phase should expand evidence quality, security, and persistence without weakening the existing bounded graph semantics.";
 }
