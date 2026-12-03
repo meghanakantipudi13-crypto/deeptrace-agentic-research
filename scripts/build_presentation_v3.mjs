@@ -138,64 +138,58 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
 // Slide 1: Cover
 {
   const slide = presentation.slides.add();
-  slide.background.fill = C.navy;
-  rect(slide, 0, 0, 18, H, C.teal);
-  text(slide, "DEEPTRACE", 72, 66, 260, 24, {
-    size: "12pt",
+  slide.background.fill = C.bg;
+  rect(slide, 0, 0, W, 10, C.teal);
+  rect(slide, 0, 0, 24, H, C.navy);
+  text(slide, "CSCI 599 CAPSTONE", 76, 56, 300, 24, {
+    size: "11pt",
     bold: true,
-    color: "#74D5D1",
+    color: C.teal,
   });
-  text(slide, "Agentic research with\napproval and verification", 72, 130, 690, 145, {
-    size: "40pt",
+  text(slide, "DeepTrace", 76, 104, 620, 62, {
+    size: "44pt",
     bold: true,
-    color: C.white,
+    color: C.ink,
     name: "Title",
   });
-  text(slide, "A bounded LangGraph workflow that makes approval, evidence quality, correction, and citation integrity visible", 72, 306, 650, 82, {
-    size: "19pt",
-    color: "#CAD4E3",
-  });
-  line(slide, 72, 438, 520, "#31415E", 1);
-  text(slide, "Meghana Kantipudi", 72, 470, 360, 26, {
-    size: "15pt",
+  text(slide, "Agentic research with approval and evidence verification", 76, 176, 650, 50, {
+    size: "22pt",
     bold: true,
-    color: C.white,
+    color: C.navy,
   });
-  text(slide, "CSCI 599 Capstone", 72, 506, 360, 24, {
-    size: "13pt",
-    color: "#AEBAD0",
-  });
-  text(slide, "December 2026", 72, 538, 360, 24, {
-    size: "13pt",
-    color: "#AEBAD0",
+  text(slide, "Approval gates research before evidence verification and bounded correction", 76, 246, 632, 96, {
+    size: "17pt",
+    color: C.muted,
   });
 
-  line(slide, 890, 126, 2, 430, "#40506E", 2);
+  text(slide, "Meghana Kantipudi", 76, 540, 360, 26, {
+    size: "15pt",
+    bold: true,
+    color: C.ink,
+  });
+  text(slide, "December 2026", 76, 574, 360, 24, {
+    size: "13pt",
+    color: C.muted,
+  });
+
+  rect(slide, 782, 82, 424, 540, C.white, { rounded: true, line: C.line, lineWidth: 1 });
+  text(slide, "RESEARCH GRAPH", 818, 112, 352, 22, { size: "10pt", bold: true, color: C.teal });
   const stages = [
-    ["PLAN", C.violet, 100],
-    ["APPROVE", C.gold, 215],
-    ["RESEARCH", C.teal, 330],
-    ["VERIFY", C.coral, 445],
+    ["Plan", "Typed research plan", C.violet, C.violetSoft],
+    ["Approve", "LangGraph interrupt", C.gold, C.goldSoft],
+    ["Research", "Bounded retrieval", C.teal, C.tealSoft],
+    ["Verify", "Evidence and citations", C.coral, C.coralSoft],
   ];
   stages.forEach((stage, index) => {
-    ellipse(slide, 852, stage[2], 78, 78, stage[1]);
-    text(slide, String(index + 1).padStart(2, "0"), 852, stage[2] + 18, 78, 24, {
-      size: "13pt",
-      bold: true,
-      color: C.white,
-      align: "center",
+    const y = 160 + index * 104;
+    if (index < stages.length - 1) line(slide, 864, y + 72, 2, C.line, 32);
+    ellipse(slide, 826, y, 76, 76, stage[2]);
+    text(slide, String(index + 1), 826, y + 23, 76, 24, {
+      size: "13pt", bold: true, color: C.white, align: "center",
     });
-    text(slide, stage[0], 966, stage[2] + 20, 210, 26, {
-      size: "15pt",
-      bold: true,
-      color: C.white,
-    });
-  });
-  text(slide, "Four verified capabilities in one workflow", 830, 580, 370, 32, {
-    size: "14pt",
-    bold: true,
-    color: "#74D5D1",
-    align: "center",
+    rect(slide, 928, y + 4, 238, 68, stage[3], { rounded: true });
+    text(slide, stage[0], 948, y + 14, 198, 24, { size: "15pt", bold: true, color: stage[2] });
+    text(slide, stage[1], 948, y + 41, 198, 20, { size: "11pt", color: C.muted });
   });
   slide.speakerNotes.text = "Introduce DeepTrace as an original research and evidence verification application. Explain that the project uses an independent problem, graph, interface, safety design, and evaluation.";
 }
@@ -270,74 +264,53 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
 {
   const slide = bodySlide(
     presentation,
-    "Human approval gates every research action",
-    "The graph pauses after planning and resumes the same checkpoint only after a validated decision",
+    "Human approval protects the research boundary",
+    "FastAPI validates user actions, LangGraph owns execution, and typed state crosses every node boundary",
     "Architecture",
     3,
   );
-  const nodes = [
-    ["Question", C.navy],
-    ["Validate", C.teal],
-    ["Plan", C.violet],
-    ["Approve", C.gold],
-    ["Retrieve", C.teal],
-    ["Verify", C.coral],
-    ["Critic", C.violet],
+  const laneX = [72, 340, 608, 876];
+  const laneW = 240;
+  const laneData = [
+    ["INTERFACE", "FastAPI + Jinja", "Question validation\nApproval routes\nExecution view", C.blue, C.blueSoft],
+    ["ORCHESTRATION", "LangGraph", "Typed ResearchState\nFixed graph edges\nBounded routing", C.violet, C.violetSoft],
+    ["RESEARCH", "Providers", "PlanModel\nSearchProvider\nEvidence verifier", C.teal, C.tealSoft],
+    ["PERSISTENCE", "State stores", "SQLite checkpoints\nFilesystem history\nJSON evidence", C.coral, C.coralSoft],
   ];
-  const startX = 76;
-  const gap = 166;
+  laneData.forEach((lane, index) => {
+    const x = laneX[index];
+    rect(slide, x, 198, laneW, 188, C.white, { rounded: true, line: C.line, lineWidth: 1 });
+    rect(slide, x, 198, laneW, 44, lane[4], { rounded: true });
+    text(slide, lane[0], x + 18, 212, laneW - 36, 18, { size: "10pt", bold: true, color: lane[3] });
+    text(slide, lane[1], x + 18, 262, laneW - 36, 28, { size: "16pt", bold: true });
+    text(slide, lane[2], x + 18, 310, laneW - 36, 62, { size: "13pt", color: C.muted });
+    if (index < laneData.length - 1) {
+      line(slide, x + laneW, 290, 28, C.line, 3);
+      ellipse(slide, x + laneW + 22, 284, 12, 12, lane[3]);
+    }
+  });
+
+  text(slide, "GRAPH EXECUTION", 72, 420, 240, 20, { size: "10pt", bold: true, color: C.teal });
+  const nodes = ["Validate", "Plan", "Gate", "Query", "Retrieve", "Verify", "Critic", "Answer"];
   nodes.forEach((node, index) => {
-    const x = startX + index * gap;
-    if (index < nodes.length - 1) line(slide, x + 62, 274, gap - 62, C.line, 3);
-    ellipse(slide, x, 238, 72, 72, node[1]);
-    text(slide, String(index + 1), x, 250, 72, 18, {
-      size: "9pt",
-      bold: true,
-      color: C.white,
-      align: "center",
+    const x = 72 + index * 139;
+    if (index < nodes.length - 1) line(slide, x + 78, 488, 61, C.line, 3);
+    rect(slide, x, 456, 92, 64, index === 2 ? C.goldSoft : index >= 4 ? C.tealSoft : C.violetSoft, {
+      rounded: true,
+      line: index === 2 ? C.gold : index >= 4 ? C.teal : C.violet,
+      lineWidth: 1,
     });
-    text(slide, node[0], x - 18, 316, 108, 24, {
-      size: "11pt",
-      bold: true,
-      color: C.ink,
-      align: "center",
+    text(slide, node, x + 8, 476, 76, 24, {
+      size: "10pt", bold: true, color: index === 2 ? C.gold : index >= 4 ? C.teal : C.violet, align: "center",
     });
   });
 
-  rect(slide, 72, 362, 530, 208, C.goldSoft, { rounded: true, line: C.gold, lineWidth: 1 });
-  text(slide, "Before approval", 104, 394, 466, 30, {
-    size: "20pt",
-    bold: true,
-    color: C.ink,
+  rect(slide, 72, 554, 1136, 74, C.navy, { rounded: true });
+  text(slide, "Protected boundary", 96, 572, 170, 24, { size: "14pt", bold: true, color: C.white });
+  text(slide, "interrupt() writes the checkpoint before query generation. Only a validated human decision resumes that workflow ID.", 282, 570, 886, 40, {
+    size: "14pt", color: "#D6DEEA",
   });
-  const before = ["No generated search queries", "No retrieval calls", "No research synthesis"];
-  before.forEach((item, index) => {
-    numberedCircle(slide, index + 1, 106, 444 + index * 38, C.gold, 26);
-    text(slide, item, 148, 444 + index * 38, 400, 28, {
-      size: "15pt",
-      color: C.muted,
-    });
-  });
-
-  rect(slide, 638, 362, 570, 208, C.tealSoft, { rounded: true, line: C.teal, lineWidth: 1 });
-  text(slide, "After approval", 670, 394, 506, 30, {
-    size: "20pt",
-    bold: true,
-    color: C.ink,
-  });
-  const after = [
-    "Generate queries from the approved plan",
-    "Retrieve and verify bounded evidence",
-    "Correct once or terminate with uncertainty",
-  ];
-  after.forEach((item, index) => {
-    numberedCircle(slide, index + 1, 672, 444 + index * 38, C.teal, 26);
-    text(slide, item, 714, 444 + index * 38, 454, 28, {
-      size: "15pt",
-      color: C.muted,
-    });
-  });
-  slide.speakerNotes.text = "Trace the graph from the question through the critic. Emphasize that the approval node separates planning from every protected research action.";
+  slide.speakerNotes.text = "Explain the four architectural layers and the typed contracts between them. Trace execution across the graph and identify the interrupt as the boundary that protects query generation, retrieval, verification, and synthesis.";
 }
 
 // Slide 4: Originality
@@ -405,90 +378,73 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
 {
   const slide = bodySlide(
     presentation,
-    "Four advanced capabilities change the workflow",
-    "Each capability controls execution and leaves evidence that a grader can inspect",
+    "Four advanced capabilities share one typed workflow",
+    "Each capability changes graph execution and produces inspectable runtime evidence",
     "Advanced capabilities",
     5,
   );
   const items = [
     {
       n: "01",
-      x: 72,
-      y: 210,
+      y: 214,
       color: C.teal,
       soft: C.tealSoft,
       title: "Planning and correction",
-      copy: "The critic records evidence gaps and changes the next retrieval query.",
-      proof: "Two-pass bounded correction",
+      mechanism: "Critic stores evidence_gaps and routes one targeted query revision.",
+      evidence: "5 of 5 correction cases passed",
     },
     {
       n: "02",
-      x: 656,
-      y: 210,
+      y: 304,
       color: C.gold,
       soft: C.goldSoft,
       title: "Human approval",
-      copy: "The graph pauses before research and supports approve, modify, or cancel.",
-      proof: "Real interrupt and resume",
+      mechanism: "interrupt() and Command(resume=...) preserve the workflow ID.",
+      evidence: "5 of 5 approval policies passed",
     },
     {
       n: "03",
-      x: 72,
-      y: 420,
+      y: 394,
       color: C.coral,
       soft: C.coralSoft,
       title: "Agentic RAG",
-      copy: "The workflow retrieves, verifies, critiques, revises, and cites evidence.",
-      proof: "Source verification and citation closure",
+      mechanism: "Retrieval, verification, critique, revision, and citation closure run as graph nodes.",
+      evidence: "39 of 39 citations mapped to retained sources",
     },
     {
       n: "04",
-      x: 656,
-      y: 420,
+      y: 484,
       color: C.violet,
       soft: C.violetSoft,
-      title: "Cross-session memory",
-      copy: "Completed research records survive a local application restart.",
-      proof: "Typed filesystem history",
+      title: "Persistent memory",
+      mechanism: "Typed research records persist separately from transient checkpoints.",
+      evidence: "Restart persistence covered by tests",
     },
   ];
+  text(slide, "CAPABILITY", 162, 184, 276, 20, { size: "10pt", bold: true, color: C.muted });
+  text(slide, "IMPLEMENTATION", 456, 184, 470, 20, { size: "10pt", bold: true, color: C.muted });
+  text(slide, "VERIFICATION", 954, 184, 230, 20, { size: "10pt", bold: true, color: C.muted });
   items.forEach((item) => {
-    rect(slide, item.x, item.y, 552, 166, C.white, { rounded: true, line: C.line, lineWidth: 1 });
-    rect(slide, item.x, item.y, 112, 166, item.soft, { rounded: true });
-    text(slide, item.n, item.x + 22, item.y + 46, 70, 44, {
-      size: "25pt",
-      bold: true,
-      color: item.color,
-      align: "center",
-    });
-    text(slide, item.title, item.x + 140, item.y + 24, 378, 34, {
-      size: "20pt",
-      bold: true,
-      color: C.ink,
-    });
-    text(slide, item.copy, item.x + 140, item.y + 70, 378, 54, {
-      size: "15pt",
-      color: C.muted,
-    });
-    text(slide, item.proof, item.x + 140, item.y + 130, 378, 22, {
-      size: "11pt",
-      bold: true,
-      color: item.color,
-    });
+    rect(slide, 72, item.y, 1136, 74, C.white, { rounded: true, line: C.line, lineWidth: 1 });
+    rect(slide, 72, item.y, 70, 74, item.soft, { rounded: true });
+    text(slide, item.n, 72, item.y + 24, 70, 24, { size: "13pt", bold: true, color: item.color, align: "center" });
+    text(slide, item.title, 162, item.y + 20, 268, 34, { size: "16pt", bold: true, color: C.ink });
+    text(slide, item.mechanism, 456, item.y + 14, 466, 48, { size: "14pt", color: C.muted });
+    text(slide, item.evidence, 954, item.y + 16, 230, 46, { size: "13pt", bold: true, color: item.color });
   });
-  slide.speakerNotes.text = "Introduce the four selected advanced features. Explain that each feature changes the running system rather than existing only in documentation.";
+  slide.speakerNotes.text = "Introduce the four selected advanced features. Connect each implementation mechanism to its runtime or automated verification evidence.";
 }
 
 // Slide 6: HITL
 {
   const slide = bodySlide(
     presentation,
-    "The approval checkpoint pauses the real graph",
-    "The same workflow resumes after approval or modification, while cancellation performs zero retrieval",
+    "LangGraph resumes the exact interrupted workflow",
+    "A UUID thread key links the checkpoint, validated human decision, and resumed execution",
     "Human in the loop",
     6,
   );
-  const steps = ["Submit", "Plan", "Interrupt", "Human decision", "Resume", "Persist"];
+  const steps = ["Submit", "Plan", "interrupt()", "Human decision", "Resume", "Continue"];
   const xPositions = [78, 272, 466, 660, 854, 1048];
   xPositions.forEach((x, index) => {
     if (index < xPositions.length - 1) line(slide, x + 56, 268, 138, C.line, 3);
@@ -510,21 +466,21 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
   const cols = [
     {
       x: 72,
-      title: "Before approval",
+      title: "Checkpoint state",
       color: C.coral,
-      lines: ["0 generated queries", "0 search calls", "0 synthesis"],
+      lines: ["UUID workflow ID", "status: awaiting_approval", "0 search calls"],
     },
     {
       x: 456,
-      title: "Human decisions",
+      title: "Validated decisions",
       color: C.gold,
-      lines: ["Approve the proposed plan", "Modify and approve", "Cancel the workflow"],
+      lines: ["approve retains plan", "modify validates plan items", "cancel terminates safely"],
     },
     {
       x: 840,
-      title: "Integrity controls",
+      title: "Resume integrity",
       color: C.violet,
-      lines: ["Unknown IDs fail", "Plan edits are validated", "Duplicate resumes fail"],
+      lines: ["Command(resume=...)", "Only interrupted runs resume", "Duplicate decisions rejected"],
     },
   ];
   cols.forEach((col) => {
@@ -544,15 +500,15 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
       });
     });
   });
-  slide.speakerNotes.text = "Explain the protected boundary, the three human actions, and the integrity controls that reject unknown, invalid, or duplicate resume attempts.";
+  slide.speakerNotes.text = "Explain the exact interrupt and resume mechanism. A UUID identifies the saved checkpoint. The API accepts an explicit human decision, validates the current workflow status, and passes that payload through Command resume. Unknown, completed, cancelled, and duplicate decisions fail without research execution.";
 }
 
 // Slide 7: Self-correction
 {
   const slide = bodySlide(
     presentation,
-    "The critic changes the second retrieval pass",
-    "A recoverable evidence gap creates a targeted follow-up query instead of an unsupported answer",
+    "Critic state changes the next retrieval query",
+    "The first pass records an unsupported plan item, then the second pass targets that exact gap",
     "Self-correction",
     7,
   );
@@ -566,14 +522,14 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
   text(slide, "Coverage recovers", 812, 220, 360, 30, { size: "19pt", bold: true });
 
   const pass1 = [
-    ["Initial queries execute", "The first pass retrieves bounded evidence."],
-    ["Unsafe source is quarantined", "Instruction-like content cannot support claims."],
-    ["Critic records the gap", "The graph routes to query revision."],
+    ["retrieval_iteration = 1", "Initial queries retrieve a bounded result set."],
+    ["verification_status = unsafe", "Instruction-like content enters quarantine."],
+    ["evidence_gaps gains an item", "route_selected changes to revise_query."],
   ];
   const pass2 = [
-    ["Follow-up query targets the gap", "The query uses the recorded unsupported plan item."],
-    ["Safe evidence is accepted", "Verification maps support to the plan."],
-    ["Critic permits synthesis", "The final answer uses accepted sources only."],
+    ["revised_query targets the gap", "The generator uses the unsupported plan item."],
+    ["retrieval_iteration = 2", "Verification maps safe evidence to the plan."],
+    ["route_selected = synthesize", "The answer uses accepted sources only."],
   ];
   [pass1, pass2].forEach((items, colIndex) => {
     const baseX = colIndex === 0 ? 96 : 712;
@@ -592,21 +548,21 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     });
   });
   rect(slide, 436, 598, 408, 40, C.navy, { rounded: true });
-  text(slide, "Maximum: two retrieval passes", 456, 609, 368, 20, {
+  text(slide, "Loop guard: retrieval_iteration < 2", 456, 609, 368, 20, {
     size: "12pt",
     bold: true,
     color: C.white,
     align: "center",
   });
-  slide.speakerNotes.text = "Explain the exact state change between passes. The critic records a gap, the query reviser targets it, and the two-pass limit prevents uncontrolled loops.";
+  slide.speakerNotes.text = "Explain the exact public state changes between passes. The critic writes an evidence gap and selects the revision route. The query generator consumes that state, while the retrieval iteration guard prevents uncontrolled loops.";
 }
 
 // Slide 8: Safety
 {
   const slide = bodySlide(
     presentation,
-    "Code controls every trust boundary",
-    "Prompt filtering supports the design, while graph, schema, budget, and citation checks enforce it",
+    "Code enforces trust boundaries and execution limits",
+    "Input policy supports the design, while schemas and fixed graph edges control every protected action",
     "Safety architecture",
     8,
   );
@@ -620,30 +576,29 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
   text(slide, "CONTROL", 320, 200, 280, 22, { size: "10pt", bold: true, color: C.muted });
   text(slide, "ENFORCED OUTCOME", 650, 200, 470, 22, { size: "10pt", bold: true, color: C.muted });
   rows.forEach((row, index) => {
-    const y = 232 + index * 94;
-    rect(slide, 72, y, 1136, 74, index % 2 === 0 ? C.white : "#F0F3F7", {
+    const y = 232 + index * 82;
+    rect(slide, 72, y, 1136, 66, index % 2 === 0 ? C.white : "#F0F3F7", {
       rounded: true,
       line: C.line,
       lineWidth: 1,
     });
-    rect(slide, 72, y, 74, 74, row[5], { rounded: true });
-    text(slide, row[0], 72, y + 24, 74, 24, {
+    rect(slide, 72, y, 74, 66, row[5], { rounded: true });
+    text(slide, row[0], 72, y + 20, 74, 24, {
       size: "13pt",
       bold: true,
       color: row[4],
       align: "center",
     });
-    text(slide, row[1], 166, y + 22, 140, 30, { size: "16pt", bold: true, color: C.ink });
-    text(slide, row[2], 320, y + 22, 294, 30, { size: "15pt", color: C.muted });
-    text(slide, row[3], 650, y + 22, 520, 30, { size: "15pt", color: C.ink });
+    text(slide, row[1], 166, y + 18, 140, 30, { size: "16pt", bold: true, color: C.ink });
+    text(slide, row[2], 320, y + 18, 294, 30, { size: "15pt", color: C.muted });
+    text(slide, row[3], 650, y + 18, 520, 30, { size: "15pt", color: C.ink });
   });
-  text(slide, "Retrieved content cannot approve a plan, change graph edges, increase budgets, skip verification, or create citation IDs", 110, 626, 1060, 28, {
-    size: "13pt",
-    bold: true,
-    color: C.navy,
-    align: "center",
+  rect(slide, 72, 580, 1136, 60, C.navy, { rounded: true });
+  text(slide, "Runtime limits", 96, 596, 150, 24, { size: "13pt", bold: true, color: C.white });
+  text(slide, "Question 500 chars   Plan 8 items   Queries 3 + 2   Results 3/query   Sources 12   Retrieval passes 2   POST 30/min", 258, 594, 918, 28, {
+    size: "12pt", color: "#D6DEEA", align: "center",
   });
-  slide.speakerNotes.text = "Present safety as layered code enforcement. Explain that untrusted content remains data and never gains authority over approval, routing, budgets, or citation creation.";
+  slide.speakerNotes.text = "Present safety as layered code enforcement. Explain that untrusted content remains data and never gains authority over approval, routing, budgets, or citation creation. Read the runtime limits as safeguards against unbounded execution.";
 }
 
 // Slide 9: Attacks
@@ -696,12 +651,12 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
 {
   const slide = bodySlide(
     presentation,
-    "A custom harness tests DeepTrace behavior",
-    "The versioned dataset runs the real graph with controlled providers and schema-validated expectations",
+    "The evaluation replays 27 cases through the real graph",
+    "deeptrace-eval-v1 uses controlled providers, strict expected states, and schema-validated result artifacts",
     "Evaluation method",
     10,
   );
-  text(slide, "27 CASES ACROSS SIX CATEGORIES", 72, 204, 500, 24, {
+  text(slide, "CASE DISTRIBUTION", 72, 204, 500, 24, {
     size: "11pt",
     bold: true,
     color: C.teal,
@@ -727,25 +682,23 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     });
   });
   rect(slide, 680, 204, 528, 364, C.white, { rounded: true, line: C.line, lineWidth: 1 });
-  text(slide, "Each case checks", 714, 234, 456, 34, { size: "20pt", bold: true });
+  text(slide, "Scoring contract", 714, 234, 456, 34, { size: "20pt", bold: true });
   const checks = [
-    "Expected terminal state and reason",
-    "Retrieval passes and query revision",
-    "Plan coverage and citation integrity",
-    "Approval policy and safety outcome",
-    "Latency and bounded resource use",
+    "Terminal status and stop reason",
+    "Retrieval iterations and revised query",
+    "Supported plan items and citation IDs",
+    "Approval decision and safety outcome",
+    "Per-case latency and provider calls",
   ];
   checks.forEach((item, index) => {
     numberedCircle(slide, index + 1, 716, 302 + index * 50, C.teal, 28);
     text(slide, item, 760, 298 + index * 50, 400, 30, { size: "15pt", color: C.muted });
   });
   rect(slide, 72, 606, 1136, 42, C.blueSoft, { rounded: true });
-  text(slide, "Scope: deterministic graph behavior. The evaluation does not measure live web truth or public service reliability.", 96, 617, 1088, 22, {
-    size: "12pt",
-    color: C.blue,
-    align: "center",
+  text(slide, "Artifacts: versioned JSON dataset, per-case actuals, aggregate metrics, preserved failures, and generated Markdown report", 96, 617, 1088, 22, {
+    size: "12pt", color: C.blue, align: "center",
   });
-  slide.speakerNotes.text = "Explain the six evaluation categories and the exact public state that each case checks. Clarify that the harness measures workflow correctness rather than live research quality.";
+  slide.speakerNotes.text = "Explain the six categories and the exact public state that each case checks. The same ResearchWorkflow runs for evaluation, with controlled providers replacing external variability. The runner preserves per-case actuals and failures before calculating aggregate metrics.";
 }
 
 // Slide 11: Results
@@ -829,8 +782,8 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
 {
   const slide = bodySlide(
     presentation,
-    "The local topology matches the grading boundary",
-    "The video provides runtime evidence, while the repository provides implementation and test evidence",
+    "Local deployment is reproducible and low cost",
+    "FastAPI, LangGraph, SQLite checkpoints, and filesystem history run in one documented local process",
     "Deployment and cost",
     12,
   );
@@ -854,8 +807,8 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     });
     if (index < stack.length - 1) line(slide, 217, y + 36, 2, C.line, 16);
   });
-  text(slide, "Research history survives a local process restart. The submission does not claim distributed cloud durability.", 360, 316, 224, 146, {
-    size: "16pt",
+  text(slide, "Checkpoints resume the graph. Typed history preserves completed research after a process restart.", 360, 316, 224, 150, {
+    size: "14pt",
     color: C.muted,
   });
   rect(slide, 360, 490, 224, 70, C.blueSoft, { rounded: true });
@@ -875,7 +828,7 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
   const costs = [
     ["$0.00", "27-case deterministic evaluation", "#74D5D1"],
     ["$0.000372", "one measured Vertex planning call", C.gold],
-    ["663", "tokens in the measured planning call", "#74D5D1"],
+    ["415 + 248", "input and output tokens", "#74D5D1"],
     ["$0 / week", "billed local infrastructure", "#74D5D1"],
   ];
   costs.forEach((cost, index) => {
@@ -884,59 +837,45 @@ const presentation = Presentation.create({ slideSize: { width: W, height: H } })
     text(slide, cost[1], 898, y + 2, 272, 42, { size: "13pt", color: "#CBD4E2" });
   });
   line(slide, 690, 558, 480, "#40506E", 1);
-  text(slide, "Only the Vertex planning provider has a controlled live verification", 690, 568, 480, 24, {
-    size: "11pt",
+  text(slide, "Vertex: gemini-3.5-flash-lite, global, one live planning call", 690, 572, 480, 20, {
+    size: "10pt",
     color: "#AEBAD0",
     align: "center",
   });
-  slide.speakerNotes.text = "Explain why the local topology is permitted and technically appropriate. Separate the zero-cost deterministic evaluation from the single measured Vertex planning call.";
+  slide.speakerNotes.text = "Explain why the local topology is permitted and technically appropriate for a reproducible grading demo. Separate the zero-cost deterministic evaluation from the single measured Vertex planning call. Tavily, GCS, PostgreSQL, and Cloud Run adapters are not part of the submission runtime.";
 }
 
 // Slide 13: Limitations and future work
 {
   const slide = bodySlide(
     presentation,
-    "The verified claims remain intentionally narrow",
-    "Future work should improve research quality and support secure multi-user operation",
+    "Future work follows the current technical limits",
+    "Each next step addresses a specific gap in evaluation, evidence modeling, access control, or persistence",
     "Limitations and future work",
     13,
   );
-  rect(slide, 72, 208, 536, 386, C.white, { rounded: true, line: C.line, lineWidth: 1 });
-  rect(slide, 672, 208, 536, 386, C.white, { rounded: true, line: C.line, lineWidth: 1 });
-  text(slide, "VERIFIED NOW", 104, 240, 472, 24, { size: "11pt", bold: true, color: C.teal });
-  text(slide, "NEXT WORK", 704, 240, 472, 24, { size: "11pt", bold: true, color: C.violet });
-  const now = [
-    "Real approval interrupt and resume",
-    "Two-pass correction with visible evidence gaps",
-    "Citation-checked deterministic research output",
-    "Restart-persistent local history",
+  text(slide, "CURRENT LIMIT", 92, 198, 260, 20, { size: "10pt", bold: true, color: C.muted });
+  text(slide, "TECHNICAL CONSEQUENCE", 434, 198, 330, 20, { size: "10pt", bold: true, color: C.muted });
+  text(slide, "NEXT ENGINEERING STEP", 824, 198, 350, 20, { size: "10pt", bold: true, color: C.muted });
+  const rows = [
+    ["Controlled-provider benchmark", "Measures graph correctness with fixed evidence", "Add labeled live-web cases and human relevance scoring", C.teal, C.tealSoft],
+    ["Binary evidence support", "Does not represent source conflict or stance", "Model claim-level support, contradiction, and uncertainty", C.coral, C.coralSoft],
+    ["Single-user local service", "No identity or per-user authorization boundary", "Add authentication, ownership checks, and audit retention", C.gold, C.goldSoft],
+    ["Local checkpoint and history stores", "No shared failover or multi-process coordination", "Move to PostgreSQL checkpoints and managed object storage", C.violet, C.violetSoft],
   ];
-  const next = [
-    "Human-judged live web evaluation",
-    "Claim conflict and stance representation",
-    "Authenticated multi-user service",
-    "Shared persistence and concurrency controls",
-  ];
-  [now, next].forEach((items, colIndex) => {
-    const baseX = colIndex === 0 ? 104 : 704;
-    const color = colIndex === 0 ? C.teal : C.violet;
-    items.forEach((item, index) => {
-      const y = 296 + index * 66;
-      numberedCircle(slide, index + 1, baseX, y, color, 32);
-      text(slide, item, baseX + 54, y - 2, 396, 46, {
-        size: "15pt",
-        color: C.ink,
-      });
-    });
+  rows.forEach((row, index) => {
+    const y = 228 + index * 94;
+    rect(slide, 72, y, 1136, 76, index % 2 === 0 ? C.white : "#F0F3F7", { rounded: true, line: C.line, lineWidth: 1 });
+    rect(slide, 72, y, 12, 76, row[4], { rounded: true });
+    text(slide, row[0], 104, y + 16, 292, 48, { size: "14pt", bold: true, color: row[3] });
+    text(slide, row[1], 434, y + 16, 330, 48, { size: "14pt", color: C.muted });
+    text(slide, row[2], 824, y + 16, 350, 48, { size: "14pt", bold: true, color: C.ink });
   });
-  rect(slide, 222, 620, 836, 38, C.tealSoft, { rounded: true });
-  text(slide, "Four integrated capabilities with measurable safety and evaluation evidence", 242, 630, 796, 20, {
-    size: "13pt",
-    bold: true,
-    color: C.teal,
-    align: "center",
+  rect(slide, 250, 622, 780, 38, C.tealSoft, { rounded: true });
+  text(slide, "Submission evidence: source code, 71 tests, evaluation artifacts, attack traces, presentation, and demo video", 270, 632, 740, 20, {
+    size: "12pt", bold: true, color: C.teal, align: "center",
   });
-  slide.speakerNotes.text = "Close with the verified claims and their limits. State that the project prioritizes traceable decisions and honest uncertainty over unverified breadth.";
+  slide.speakerNotes.text = "Close by connecting each limitation to a concrete engineering step. The next phase should expand evidence quality, security, and persistence without weakening the existing bounded graph semantics.";
 }
 
 const workspaceDir = path.resolve(".");
