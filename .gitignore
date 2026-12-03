@@ -33,6 +33,7 @@ node_modules/
 # IDE and operating-system files
 .idea/
 .vscode/
+~$*.pptx
 .DS_Store
 Thumbs.db
 
